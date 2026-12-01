@@ -1,0 +1,18 @@
+{
+    "include": [
+        {
+            "keyboard": "oreno_tama",
+            "keymap": "vial",
+            "target": "uf2",
+            "flags": "EXTRAFLAGS=\"-DINIT_EE_HANDS_LEFT\"",
+            "name": "oreno_tama_vial_left"
+        },
+        {
+            "keyboard": "oreno_tama",
+            "keymap": "vial",
+            "target": "uf2",
+            "flags": "EXTRAFLAGS=\"-DINIT_EE_HANDS_RIGHT -DAUTO_KDK_TRACKBALL_ENABLED\"",
+            "name": "oreno_tama_vial_right"
+        }
+    ]
+}
