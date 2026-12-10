@@ -26,6 +26,7 @@
 #include "paw3222.h"
 #include "pointing_device_internal.h"
 #include "wait.h"
+#include <math.h>
 
 #define REG_PID1 0x00
 #define REG_PID2 0x01
@@ -176,8 +177,9 @@ report_mouse_t paw3222_get_report(report_mouse_t mouse_report) {
   if (data.isMotion) {
     pd_dprintf("Raw ] X: %d, Y: %d\n", data.x, data.y);
 
-    mouse_report.x = -data.x;
-    mouse_report.y = -data.y;
+    double rad = (180.0 + 20.0) * M_PI / 180.0;
+    mouse_report.x = (int8_t)round(data.x * cos(rad) - data.y * sin(rad));
+    mouse_report.y = (int8_t)round(data.x * sin(rad) + data.y * cos(rad));
   }
 
   return mouse_report;
