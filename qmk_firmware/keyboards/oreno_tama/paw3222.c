@@ -177,7 +177,7 @@ report_mouse_t paw3222_get_report(report_mouse_t mouse_report) {
   if (data.isMotion) {
     pd_dprintf("Raw ] X: %d, Y: %d\n", data.x, data.y);
 
-    double rad = (180.0 + 20.0) * M_PI / 180.0;
+    double rad = (180.0 - 20.0) * M_PI / 180.0;
     mouse_report.x = (int8_t)round(data.x * cos(rad) - data.y * sin(rad));
     mouse_report.y = (int8_t)round(data.x * sin(rad) + data.y * cos(rad));
   }
